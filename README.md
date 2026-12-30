@@ -1,5 +1,7 @@
 # SSA refinement and a register machine in Lean 4
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25813941.svg)](https://doi.org/10.5281/zenodo.25813941)
+
 What happens if an optimizer folds `xor r r` to zero when `r` is poison?
 The result becomes more defined. The same reasoning forbids introducing
 a division that traps on a poisoned divisor, even if its output is dead.
