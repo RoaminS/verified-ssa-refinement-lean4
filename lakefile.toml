@@ -1,0 +1,26 @@
+# Lakefile (Lean 4.36.0 + Mathlib v4.36.0 fc4f59e5)
+# Note: Challenge.lean must import ONLY Mathlib (Rule P2) and NEVER BasePerf.
+
+name = "VerifiedSSARefinement"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "VerifiedSSARefinement"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

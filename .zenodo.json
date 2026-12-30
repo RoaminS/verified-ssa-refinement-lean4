@@ -1,0 +1,44 @@
+{
+  "title": "Verified SSA Peephole Refinement (Value | Poison | UB) and Register VM Lowering in Lean 4",
+  "upload_type": "software",
+  "description": "Self-contained Lean 4 (v4.36.0, Mathlib fc4f59e5, 9 P1 module files; zero sorry outside Challenge.lean, zero native_decide, zero custom axioms, zero proof warnings) formalizing an Alive2-inspired three-valued (Value | Poison | UB) SSA IR refinement preorder, verified peephole and tail dead-code elimination passes, and lowering to a register bytecode machine (RegVM). Certifies five sealed declarations in Challenge.lean / Solution.lean / comparator.json: preorder reflexivity and transitivity (refines_refl_and_trans), peephole pass soundness (peephole_pass_refines), pure tail DCE soundness (dce_tail_pass_refines), compiler forward refinement and concrete backward adequacy (compile_forward_and_backward_sim), and four formal BugInjection miscompilation disproofs (wrapping add fold, speculative division hoist, poison-to-UB escalation, mul-zero to overshift). Includes NonVacuity.lean, Replay.lean (build-time replay of all 5,489 differential rows), and compiled C11 (clang ASan/UBSan) + Rust RegVM interpreters.",
+  "creators": [
+    {
+      "name": "Kocupyr, Romain",
+      "orcid": "0009-0004-3798-8232"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "SSA",
+    "compiler verification",
+    "Alive2",
+    "poison",
+    "refinement",
+    "bug injection"
+  ],
+  "version": "v1.0.0",
+  "related_identifiers": [
+    {
+      "scheme": "doi",
+      "identifier": "10.1145/3453483.3454030",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1145/1538788.1538814",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/opencompl/lean-mlir",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ]
+}

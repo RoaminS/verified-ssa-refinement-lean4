@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "VerifiedSSARefinement.refines_refl_and_trans",
+    "VerifiedSSARefinement.peephole_pass_refines",
+    "VerifiedSSARefinement.dce_tail_pass_refines",
+    "VerifiedSSARefinement.compile_forward_and_backward_sim",
+    "VerifiedSSARefinement.bug_injection_all_four_disproved"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

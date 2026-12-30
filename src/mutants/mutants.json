@@ -1,0 +1,9 @@
+{
+  "schema": "vc04-ssa-miscompilation-mutants/v1",
+  "mutants": [
+    {"id":"m1_replace_wrapping_add","r0":2147483647,"source":2147483648,"target":0},
+    {"id":"m2_speculative_div_hoist","r0":0,"source":0,"target":"ub"},
+    {"id":"m3_poison_to_ub","r0":0,"source":"poison","target":"ub"},
+    {"id":"m4_mul_zero_to_shl32","r0":0,"source":0,"target":"poison"}
+  ]
+}

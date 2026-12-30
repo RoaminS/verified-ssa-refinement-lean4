@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Verified SSA Peephole Refinement (Value | Poison | UB) and Register VM Lowering in Lean 4"
+  description: >-
+    Self-contained Lean 4 (v4.36.0, Mathlib fc4f59e5, 9 P1 module files; zero sorry outside
+    Challenge.lean, zero native_decide, zero custom axioms, zero proof warnings) formalizing an
+    Alive2-inspired three-valued (Value | Poison | UB) SSA IR refinement preorder, verified
+    peephole and tail dead-code elimination passes, and lowering to a register bytecode machine
+    (RegVM). Certifies five sealed declarations in Challenge.lean / Solution.lean /
+    comparator.json: preorder reflexivity and transitivity (refines_refl_and_trans), peephole
+    pass soundness (peephole_pass_refines), pure tail DCE soundness (dce_tail_pass_refines),
+    compiler forward refinement and concrete backward adequacy
+    (compile_forward_and_backward_sim), and four formal BugInjection miscompilation disproofs
+    (wrapping add fold, speculative division hoist, poison-to-UB escalation, mul-zero to
+    overshift). Includes NonVacuity.lean, Replay.lean (build-time replay of all 5,489
+    differential rows), and compiled C11 (clang ASan/UBSan) + Rust RegVM interpreters.
+  authors:
+    - "Romain Kocupyr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Romain Kocupyr"
+
+classification:
+  arxiv: ["cs.PL", "cs.LO"]
+  msc2020: ["68N20", "68Q60"]
+
+sources:
+  - title: "Alive2: Bounded Translation Validation for LLVM"
+    authors: ["Nuno P. Lopes", "Juneyoung Lee", "Chung-Kil Hur", "Zhengyang Liu", "John Regehr"]
+    type: "article"
+    relationship: "background"
+    identifier: "https://doi.org/10.1145/3453483.3454030"
+    note: >-
+      PLDI 2021 paper formalizing three-valued Value/Poison/UB refinement for LLVM IR
+      optimizations.
+  - title: "Formal verification of a realistic compiler (CompCert)"
+    authors: ["Xavier Leroy"]
+    type: "article"
+    relationship: "background"
+    identifier: "https://doi.org/10.1145/1538788.1538814"
+    note: >-
+      Classical forward/backward simulation architecture for verified compiler passes.
+
+related_formalizations:
+  - id: "https://github.com/AliveToolkit/alive2"
+    relationship: "independent"
+    note: >-
+      Alive2 SMT-based bounded translation validation for LLVM IR.
+  - id: "https://github.com/opencompl/lean-mlir"
+    relationship: "independent"
+    note: >-
+      SSA and MLIR/LLVM dialect semantics in Lean 4.
+  - id: "https://github.com/AbsInt/CompCert"
+    relationship: "independent"
+    note: >-
+      CompCert formally verified C compiler in Coq/Rocq.
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "independent"
+    note: >-
+      Lean 4 verified-code and BugInjection disproof methodology.
+  - id: "https://arxiv.org/abs/2505.23135"
+    relationship: "independent"
+    note: >-
+      Verina benchmark for verified code generation in Lean 4.
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Multi-agent Lean 4 verification and differential-testing workflow"
+      models:
+        - "OpenAI GPT-6.3 Astra (high)"
+        - "Google Gemini 4 Neon (xhigh)"
+  tool_setup: >-
+    Self-contained Lean 4 v4.36.0 / Mathlib fc4f59e5 proof development, cold build and
+    comparator verification (audit/lean_audit_result.json: 184.54 s, 0/0/0; remote Colab
+    comparator fell back to unsandboxed execution pending bubblewrap sandboxed verification on
+    Palomar Registry CI), two independent read-only automated review passes directed by Romain
+    Kocupyr (no external human peer review), and standalone C11/Rust differential checks in
+    deliverable/differential_check.py.
+
+review:
+  status: "self-assessed"
+
+scope:
+  summary: >-
+    Certifies all five sealed declarations in VerifiedSSARefinement (Challenge.lean /
+    Solution.lean / comparator.json) in Lean 4 v4.36.0 (Mathlib fc4f59e5) using exclusively
+    Lean's three standard axioms [propext, Classical.choice, Quot.sound]. Challenge.lean
+    intentionally contains five sorry placeholders as the comparator audit surface; all eight
+    non-Challenge Lean modules compile with zero sorry, zero native_decide, zero custom axioms,
+    and zero proof warnings. VerifiedSSARefinement/Replay.lean replays all 5,489 C11/Rust
+    differential test rows inside Lean at build time, while TRUST.md explicitly states that
+    native C11/Rust interpreter correspondence remains differential rather than formally proved.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
